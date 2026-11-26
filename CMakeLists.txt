@@ -7,14 +7,14 @@ project(sdl_guitk
     DESCRIPTION "C/C++ GUI toolkit designed for SDL environnements (GTK-style).")
 
 if(NOT SDLGUITK_BUILD_SHARED)
-    option(SDLGUITK_BUILD_SHARED "Enable building SoJoTz shared library" ON)
+    option(SDLGUITK_BUILD_SHARED "Enable building SDL_GuiTK shared library" ON)
 endif(NOT SDLGUITK_BUILD_SHARED)
 if(NOT SDLGUITK_BUILD_STATIC)
-    option(SDLGUITK_BUILD_STATIC "Enable building SoJoTz static library" ON)
+    option(SDLGUITK_BUILD_STATIC "Enable building SDL_GuiTK static library" ON)
 endif(NOT SDLGUITK_BUILD_STATIC)
-# if(NOT SOJOTZ_BUILD_SERVER)
-#     option(SOJOTZ_BUILD_SERVER "Enable building SoJoTz server program" ON)
-# endif(NOT SOJOTZ_BUILD_SERVER)
+if(NOT SDLGUITK_BUILD_EXAMPLES)
+    option(SDLGUITK_BUILD_EXAMPLES "Enable building SDL_GuiTK server program" ON)
+endif(NOT SDLGUITK_BUILD_EXAMPLES)
 
 if(CMAKE_BUILD_TYPE STREQUAL "")
     # CMake defaults to leaving CMAKE_BUILD_TYPE empty. This screws up
@@ -135,6 +135,10 @@ if(SDLGUITK_BUILD_SHARED)
         DESTINATION lib
     )
 endif(SDLGUITK_BUILD_SHARED)
+
+if(SDLGUITK_BUILD_EXAMPLES)
+add_subdirectory(examples)
+endif(SDLGUITK_BUILD_EXAMPLES)
 
 if(NOT ANDROID)
     # uninstall

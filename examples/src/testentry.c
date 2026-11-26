@@ -1,0 +1,149 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#include <SDL2/SDL_guitk.h>
+#include <SDL2/SDL_guitk_main.h>
+
+
+static SDLGuiTK_Widget *win_widget;
+static SDLGuiTK_Widget *box1;
+static SDLGuiTK_Widget *entry1;
+static SDLGuiTK_Widget *button1;
+
+
+static void * TestEnter( SDLGuiTK_Widget *widget, void *data )
+{
+  SDLGuiTK_widget_show( box1 );
+  printf( "TestEnter called on elements %d: show \n", (int) data );
+  return (void *) NULL;
+}
+
+static void * TestLeave( SDLGuiTK_Widget *widget, void *data )
+{
+  SDLGuiTK_widget_hide( box1 );
+  printf( "TestLeave called on elements %d: hide \n", (int) data );
+  return (void *) NULL;
+}
+
+static void * TestQuit( SDLGuiTK_Widget *widget, void *data )
+{
+  SDLGuiTK_main_quit();
+/*   SDLGuiTK_widget_hide( box1 ); */
+  printf( "TestQuit called on elements %d: hide \n", (int) data );
+  return (void *) NULL;
+}
+
+
+int main(int argc, char *argv[])
+{
+/*   SDLGuiTK_Requisition req; */
+
+
+  SDLGuiTK_init( argc, argv );
+
+  win_widget = SDLGuiTK_window_new();
+  SDLGuiTK_window_set_title( win_widget, "! TEST Entry !" );
+/*   req.width = 400; */
+/*   req.height = 200; */
+  //SDLGuiTK_widget_set_size_request( win_widget, 250, 100 );
+  SDLGuiTK_widget_show( win_widget );
+/*   SDLGuiTK_signal_connect( SDLGuiTK_OBJECT(win_widget), \ */
+/* 			   "enter", \ */
+/* 			   TestEnter, (void *) 1 ); */
+/*   SDLGuiTK_signal_connect( SDLGuiTK_OBJECT(win_widget), \ */
+/* 			   "leave", \ */
+/* 			   TestLeave, (void *) 1 ); */
+
+  box1 = SDLGuiTK_vbox_new();
+/*   SDLGuiTK_box_set_homogeneous( SDLGuiTK_BOX(box1), SDL_TRUE ); */
+/*   SDLGuiTK_box_set_spacing( SDLGuiTK_BOX(box1), 5 ); */
+/*   SDLGuiTK_container_set_border_width( SDLGuiTK_CONTAINER(box1), 10 ); */
+  SDLGuiTK_container_add( SDLGuiTK_CONTAINER(win_widget), box1 );
+  SDLGuiTK_widget_show( box1 );
+
+  entry1 = SDLGuiTK_entry_new( "Nouvelle Entry pour tester." );
+  SDLGuiTK_box_pack_start( SDLGuiTK_BOX(box1), entry1, \
+			   SDL_FALSE, SDL_FALSE, 0 );
+  SDLGuiTK_widget_show( entry1 );
+
+/*   box2 = SDLGuiTK_hbox_new(); */
+/*   SDLGuiTK_box_set_homogeneous( SDLGuiTK_BOX(box2), SDL_TRUE ); */
+/*   SDLGuiTK_box_set_spacing( SDLGuiTK_BOX(box2), 5 ); */
+/*   SDLGuiTK_container_set_border_width( SDLGuiTK_CONTAINER(box2), 10 ); */
+/*   SDLGuiTK_container_add( SDLGuiTK_CONTAINER(win_widget), box2 ); */
+/*   SDLGuiTK_box_pack_start( SDLGuiTK_BOX(box1), box2, SDL_FALSE, SDL_FALSE, 0 ); */
+/*   SDLGuiTK_widget_show( box2 ); */
+
+/*   label2 = SDLGuiTK_label_new( "Label 2" ); */
+/*   SDLGuiTK_box_pack_start( SDLGuiTK_BOX(box2), label2, SDL_FALSE, SDL_TRUE, 0 ); */
+/*   SDLGuiTK_widget_show( label2 ); */
+
+  button1 = SDLGuiTK_button_new_with_label( "Quit" );
+/*   SDLGuiTK_misc_set_padding( SDLGuiTK_MISC(button1), 15, 15 ); */
+  SDLGuiTK_box_pack_start( SDLGuiTK_BOX(box1), button1, \
+			   SDL_FALSE, SDL_FALSE, 0 );
+  SDLGuiTK_widget_show( button1 );
+
+  SDLGuiTK_signal_connect( SDLGuiTK_OBJECT(button1), \
+			   "released", \
+			   (void *) TestQuit, (void *) 2 );
+
+/*   SDLGuiTK_signal_connect( SDLGuiTK_OBJECT(label2), \ */
+/* 			   "leave", \ */
+/* 			   TestLeave, (void *) 2 ); */
+
+  SDLGuiTK_main();
+
+
+/*   int i; */
+/*   SDLGuiTK_Context *context; */
+/*   SDLGuiTK_Widget *button_box; */
+
+/*   context = SDLGuiTK_context_init(); */
+/*   win_widget = SDLGuiTK_window_new(); */
+/*   SDLGuiTK_window_set_title( win_widget, "First window 1 !" ); */
+
+/*   label1 = SDLGuiTK_label_new( "� First label with a long string to see ... well, and blabla First label with a long string to see ... well, and blabla First label with a long string to see ... well, and blabla " ); */
+/*   SDLGuiTK_window_add( win_widget, label1 ); */
+/*   SDLGuiTK_widget_show( label1 ); */
+
+/*   label2 = SDLGuiTK_label_new( "Second label !" ); */
+/*   SDLGuiTK_window_add( win_widget, label2 ); */
+/*   SDLGuiTK_widget_show( label2 ); */
+
+/*   button_box = SDLGuiTK_hbox_new(); */
+/*   SDLGuiTK_window_add( win_widget, button_box ); */
+
+/*   button1 = SDLGuiTK_button_new_with_label( "  - button 1 -  " ); */
+/*   SDLGuiTK_box_pack_start( SDLGuiTK_BOX(button_box), button1 ); */
+/*   SDLGuiTK_widget_show( button1 ); */
+/*   SDLGuiTK_signal_connect( button1, "clicked", TestFct, (void *) 0 ); */
+/*   SDLGuiTK_signal_connect( button1, "pressed", TestFct, (void *) 1 ); */
+
+/*   SDLGuiTK_widget_show( win_widget ); */
+
+/*   button2 = SDLGuiTK_button_new_with_label( "  - button 2 longer -  " ); */
+/*   SDLGuiTK_box_pack_start( SDLGuiTK_BOX(button_box), button2 ); */
+/*   SDLGuiTK_widget_show( button2 ); */
+/*   SDLGuiTK_signal_connect( button2, "pressed", TestFct, (void *) 2 ); */
+
+/*   SDLGuiTK_context_main(); */
+
+/*   for( i=0; i<=5; i++ ) { */
+/*     SDL_Delay(1000); */
+/*   } */
+
+/*   SDLGuiTK_window_set_title( win_widget, "First window 2 !" ); */
+
+/*   for( i=0; i<=10; i++ ) { */
+/*     SDL_Delay(1000); */
+/*   } */
+
+/*   if( n_window!=NULL ) { */
+/*     SDLGuiTK_widget_destroy( n_window ); */
+/*   } */
+
+/*   SDL_Delay(2000); */
+
+  exit(0);
+}
