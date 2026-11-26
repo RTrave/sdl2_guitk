@@ -58,7 +58,7 @@ static SDL_mutex   * main_loop_mutex=NULL;
 #define EXIT_FAILURE 1
 #ifndef WIN32
 char *xmalloc ();
-char *xstrdup ();
+// char *xstrdup ();
 #endif
 static void usage (int status);
 

@@ -35,6 +35,8 @@ extern "C" {
 
 extern char *optarg;
 
+extern char *xstrdup (char *str);
+
 /* Index in ARGV of the next element to be scanned.
    This is used for communication to and from the caller
    and for communication between successive calls to `getopt'.

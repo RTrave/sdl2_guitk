@@ -46,8 +46,9 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -DDEBUG_LEVEL=2")
 set(DEBUG_LEVEL "2")
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DHAVE_STRING_H")
-
+find_package(Gettext)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DHAVE_STRING_H -DSTDC_HEADERS -DENABLE_NLS")
+# gettext_process_pot_files()
 
 # SOJOTZ_PROTOTYPE_SDL remains the default for all
 if(ANDROID OR APPLE OR WIN32)
@@ -68,9 +69,15 @@ else()
     # set(SOJOTZ_PROTOTYPE_SELECT "False" CACHE BOOL "Use select() for file descriptor")
 endif(ANDROID OR APPLE OR WIN32)
 
+set(OpenGL_GL_PREFERENCE "GLVND")
+INCLUDE(FindOpenGL)
+find_package(OpenGL REQUIRED)
+
 include(FindPkgConfig)
 pkg_search_module(SDL2 REQUIRED sdl2)
 pkg_search_module(SDL2NET REQUIRED SDL2_net>=2.0.0)
+pkg_search_module(SDL2IMAGE REQUIRED SDL2_image>=2.0.0)
+pkg_search_module(SDL2TTF REQUIRED SDL2_ttf>=2.0.0)
 
 include(FetchContent)
 set(BUILD_SHARED_LIBS "OFF")
@@ -105,6 +112,17 @@ if(SDLGUITK_BUILD_STATIC)
         ${lib_files}
     )
     add_library(SDL2GUITK::SDL2GUITKSTATIC ALIAS SDL2_guitkstatic)
+
+    target_link_libraries(
+        SDL2_guitkstatic
+        ${SDL2_LIBRARIES}
+        ${SDL2NET_LIBRARIES}
+        ${SDL2IMAGE_LIBRARIES}
+        ${SDL2TTF_LIBRARIES}
+        ${WIN32_LIBRARIES}
+        ${OPENGL_gl_LIBRARY}
+        LibXml2
+    )
 endif(SDLGUITK_BUILD_STATIC)
 
 if(SDLGUITK_BUILD_SHARED)
@@ -116,17 +134,13 @@ if(SDLGUITK_BUILD_SHARED)
     add_library(SDL2GUITK::SDL2GUITK ALIAS SDL2_guitk)
 
     target_link_libraries(
-        SDL2_guitkstatic
-        ${SDL2_LIBRARIES}
-        ${SDL2NET_LIBRARIES}
-        ${WIN32_LIBRARIES}
-        LibXml2
-    )
-    target_link_libraries(
         SDL2_guitk
         ${SDL2_LIBRARIES}
         ${SDL2NET_LIBRARIES}
+        ${SDL2IMAGE_LIBRARIES}
+        ${SDL2TTF_LIBRARIES}
         ${WIN32_LIBRARIES}
+        ${OPENGL_opengl_LIBRARY}
         LibXml2
     )
 
@@ -137,7 +151,7 @@ if(SDLGUITK_BUILD_SHARED)
 endif(SDLGUITK_BUILD_SHARED)
 
 if(SDLGUITK_BUILD_EXAMPLES)
-add_subdirectory(examples)
+    add_subdirectory(examples)
 endif(SDLGUITK_BUILD_EXAMPLES)
 
 if(NOT ANDROID)

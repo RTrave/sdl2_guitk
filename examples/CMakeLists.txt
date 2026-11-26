@@ -47,8 +47,10 @@ add_executable(
 )
 target_link_libraries(
   testbutton
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITKSTATIC
+  ${OPENGL_opengl_LIBRARY}
+  #SDL2_guitk
+  #${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -57,8 +59,8 @@ add_executable(
 )
 target_link_libraries(
   testalign
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  #${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -67,8 +69,9 @@ add_executable(
 )
 target_link_libraries(
   testbox
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  #${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -77,8 +80,9 @@ add_executable(
 )
 target_link_libraries(
   testbox1
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -87,8 +91,9 @@ add_executable(
 )
 target_link_libraries(
   testentry
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -97,8 +102,9 @@ add_executable(
 )
 target_link_libraries(
   testimage
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -107,8 +113,9 @@ add_executable(
 )
 target_link_libraries(
   testmenu
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -117,8 +124,9 @@ add_executable(
 )
 target_link_libraries(
   testwin
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -127,8 +135,9 @@ add_executable(
 )
 target_link_libraries(
   testall
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -137,8 +146,9 @@ add_executable(
 )
 target_link_libraries(
   testviewport
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -147,8 +157,9 @@ add_executable(
 )
 target_link_libraries(
   testscrolledwindow
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 add_executable(
@@ -157,8 +168,9 @@ add_executable(
 )
 target_link_libraries(
   testbuilder
-  SDL2_guitk
-  ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
+  SDL2GUITK::SDL2GUITK
+  # SDL2_guitk
+  # ${OPENGL_gl_LIBRARY} ${SDL2_LIBRARIES} ${SDL2IMAGE_LIBRARIES} ${SDL2TTF_LIBRARIES}
 )
 
 

@@ -24,6 +24,7 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_thread.h>
+#include <SDL2/SDL_platform.h>
 
 #ifdef HAVE_GL_GL_H
 #include <SDL2/SDL_opengl.h>
